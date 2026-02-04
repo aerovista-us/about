@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <title>About AeroVista</title>
   <style>
     :root{
@@ -310,7 +311,7 @@
         <a class="btn" href="#what">What we do</a>
         <a class="btn" href="#why">Why we do it</a>
         <a class="btn" href="#hire" id="hireBtn">Hire AeroVista</a>
-        <a class="btn primary" href="#join">Join AeroVista</a>
+        <a class="btn primary" href="fit.html">Fit Check (start here)</a>
       </nav>
     </div>
   </div>
@@ -342,7 +343,8 @@
           </p>
 
           <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <a class="btn primary float" href="#join">⚡ Join the crew</a>
+            <a class="btn primary float" href="fit.html">⚡ Fit Check (start here)</a>
+            <a class="btn warn" href="quiz.html">🧩 Crew Check</a>
             <a class="btn good" href="#hire">💼 Hire AeroVista</a>
             <a class="btn" href="#thanks">💙 Why this matters</a>
           </div>
@@ -357,7 +359,8 @@
 
           <ul class="list">
             <li><b>Hire:</b> email stub (editable)</li>
-            <li><b>Join:</b> contributor onboarding (Founder Welcome)</li>
+            <li><b>Fit Check:</b> mutual expectations</li>
+            <li><b>Crew Check:</b> proves you can self-guide</li>
             <li><b>Collab:</b> music + product + brand builds</li>
           </ul>
 
@@ -559,7 +562,7 @@
               <button class="btn" id="copyEmailBtn" type="button">📋 Copy email</button>
             </div>
             <p style="margin:10px 0 0; color:var(--muted2); font-size:12px; line-height:1.45;">
-              This is a stub for now — edit the email in the CONFIG block at the bottom.
+              Tip: use “Copy email” to paste it fast into your message.
             </p>
           </div>
         </div>
@@ -567,13 +570,13 @@
     </section>
 
     <!-- JOIN -->
-    <section class="section" id="join" aria-label="Join AeroVista">
+    <section class="section" id="join" aria-label="Contributor path">
       <div class="sectionHeader">
         <div>
-          <h2>Join AeroVista</h2>
-          <p>Want to contribute? Here’s exactly how to do it without chaos.</p>
+          <h2>Contribute to AeroVista</h2>
+          <p>Mutual fit first. Then a Crew Check that proves you can self-guide.</p>
         </div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span>Clear lanes</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Mutual fit</span>
       </div>
 
       <div class="sectionBody">
@@ -589,24 +592,24 @@
             </ul>
 
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="btn primary float" id="joinBtn" href="#">⚡ Start Join Flow</a>
-              <a class="btn" id="founderBtn" href="#">🧭 Founder Welcome</a>
+              <a class="btn primary float" id="joinBtn" href="#">⚡ Fit Check (start here)</a>
+              <a class="btn" id="founderBtn" href="#">🧭 Founder Welcome (recommended)</a>
             </div>
           </div>
 
           <div class="card">
-            <h3>How to join (simple steps)</h3>
+            <h3>How it works (simple steps)</h3>
             <ol class="list" style="padding-left:20px;">
-              <li>Open the Join Flow and read the lanes.</li>
-              <li>Pick a safe first task (Lane A), ship a small win.</li>
-              <li>Use the PR template, include test notes + tiny docs note.</li>
-              <li>If blocked: post <span style="font-family:var(--mono)">blocked / tried / got / next guess</span>.</li>
-              <li>Pass the quiz to earn a “Crew Cleared” badge.</li>
+              <li>Read About (this page) so you know what you’re joining.</li>
+              <li>Do the <b>Fit Check</b> to self-filter fast (mutual fit).</li>
+              <li>Pass the <b>Crew Check</b> (80%+) to prove you can self-guide.</li>
+              <li>Generate your badge + follow-up packet (copy/paste).</li>
+              <li>Founder reviews and reaches out if it’s a match.</li>
             </ol>
 
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="btn warn" id="quizBtn" href="#">🧪 Take Quiz</a>
-              <a class="btn" id="badgeBtn" href="#">🏅 Badge</a>
+              <a class="btn warn" id="quizBtn" href="#">🧩 Crew Check</a>
+              <a class="btn" id="badgeBtn" href="#">🏅 Badge + Follow-up</a>
             </div>
           </div>
         </div>
@@ -622,7 +625,7 @@
         <a class="btn" href="#what">What</a>
         <a class="btn" href="#why">Why</a>
         <a class="btn" href="#hire">Hire</a>
-        <a class="btn primary" href="#join">Join</a>
+        <a class="btn primary" href="fit.html">Fit Check</a>
       </div>
     </div>
   </main>
@@ -638,8 +641,8 @@
      * quizUrl / badgeUrl: your onboarding quiz & badge pages
      */
     const CFG = {
-      hireEmail: "hello@YOUR_DOMAIN.com",
-      joinUrl: "join_instructions.html",       // optional; can point to your onboarding hub
+      hireEmail: "AeroVista.us@outlook.com",
+      joinUrl: "fit.html",
       founderWelcomeUrl: "founder_welcome.html",
       quizUrl: "quiz.html",
       badgeUrl: "badge.html"
@@ -669,16 +672,14 @@
     const quizBtn = document.getElementById("quizBtn");
     const badgeBtn = document.getElementById("badgeBtn");
 
-    // "Join" goes to instructions by default; if you prefer Founder Welcome as first step, swap these.
-    joinBtn.href = CFG.joinUrl || CFG.founderWelcomeUrl;
+    // Primary flow: About → Fit Check → Crew Check → Badge
+    joinBtn.href = CFG.joinUrl || "fit.html";
     founderBtn.href = CFG.founderWelcomeUrl;
     quizBtn.href = CFG.quizUrl;
     badgeBtn.href = CFG.badgeUrl;
 
-    // If join_instructions.html doesn't exist, fall back automatically.
-    if(!CFG.joinUrl || CFG.joinUrl.trim() === ""){
-      joinBtn.href = CFG.founderWelcomeUrl;
-    }
+    // If joinUrl is blank, fall back automatically.
+    if(!CFG.joinUrl || CFG.joinUrl.trim() === "") joinBtn.href = "fit.html";
   </script>
 </body>
 </html>

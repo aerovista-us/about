@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <title>AeroVista — Contributor Onboarding</title>
   <style>
     :root{
@@ -1165,7 +1166,7 @@ Need from you:
     document.getElementById("markLinksDone").addEventListener("click", ()=>{
       state.done.links = true;
       save();
-      toast("You’re cleared to contribute. ✅", "good");
+      toast("You’re ready to contribute. ✅", "good");
       window.scrollTo({top:0, behavior:"smooth"});
     });
 
@@ -1180,7 +1181,7 @@ Need from you:
       let msg = "";
       if(tone === "hype"){
         msg =
-`I’m in — I can take on **${task}**.
+`Crew-ready — I can take on **${task}**.
 I’m not fully familiar with **${unk}** yet, so I want to do this the clean way:
 Can you point me to the **source-of-truth** and ${need}?`;
       }else if(tone === "super_formal"){

@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <title>Completion Badge — AeroVista Onboarding</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>Badge + Follow-up — AeroVista Onboarding</title>
   <style>
     :root{
       --bg0:#05060a; --bg1:#0a0c14; --border:rgba(255,255,255,.10);
@@ -114,8 +115,8 @@
       <div class="brand">
         <div class="glyph" aria-hidden="true"></div>
         <div>
-          <h1>Completion Badge</h1>
-          <div class="sub">Earned by passing the contributor quiz</div>
+          <h1>Crew Check Badge</h1>
+          <div class="sub">Generated after passing Crew Check (80%+). Not an auto-invite.</div>
         </div>
       </div>
       <div class="badge b" id="who">Contributor</div>
@@ -126,7 +127,7 @@
     <div class="card">
       <div class="cardHead">
         <div>
-          <div class="badge b">🏅 Badge Generator</div>
+          <div class="badge b">🏅 Badge + Follow-up</div>
           <div class="small" id="status">Checking quiz status…</div>
         </div>
         <div class="badge warn" id="gate">Not verified</div>
@@ -139,11 +140,33 @@
           <button class="btn primary" id="downloadSvgBtn" type="button">⬇ Download SVG</button>
           <button class="btn" id="copySvgBtn" type="button">📋 Copy SVG</button>
           <a class="btn good" href="founder_welcome.html">↩ Back</a>
-          <a class="btn warn" href="quiz.html">🧪 Retake Quiz</a>
+          <a class="btn warn" href="quiz.html">🧪 Retake Crew Check</a>
         </div>
 
         <div class="small" style="margin-top:10px;">
           Tip: SVG is perfect for Discord/Notion attachments and looks crisp everywhere.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" aria-label="Follow-up packet">
+      <div class="cardHead">
+        <div>
+          <div class="badge b">📨 Request follow-up</div>
+          <div class="small">Paste this packet into a GitHub Discussion or Issue Form so the founder can scan fast.</div>
+        </div>
+        <div class="badge warn" id="packetStatus">Locked</div>
+      </div>
+      <div class="cardBody">
+        <div class="badgeFrame" id="packetBox" style="white-space:pre-wrap; line-height:1.45;" aria-label="Follow-up packet text"></div>
+        <div class="btnRow">
+          <button class="btn primary" id="copyPacketBtn" type="button">📋 Copy packet</button>
+          <a class="btn" href="index.html">🧭 About</a>
+          <a class="btn" href="fit.html">🪞 Fit Check</a>
+          <a class="btn" href="quiz.html">🧪 Crew Check</a>
+        </div>
+        <div class="small" style="margin-top:10px;">
+          Passing Crew Check is a strong signal — the follow-up is where we align on scope, lanes, and timing.
         </div>
       </div>
     </div>
@@ -206,10 +229,10 @@
   <circle cx="92" cy="94" r="28" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
 
   <text x="152" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial" font-size="26" fill="rgba(255,255,255,0.92)" font-weight="800">
-    AeroVista Contributor — Cleared
+    AeroVista Crew Check — Passed
   </text>
   <text x="152" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas" font-size="14" fill="rgba(255,255,255,0.70)">
-    Passed quiz ≥ 80% • ${pct}% (${score}) • ${dateLabel}
+    Passed Crew Check ≥ 80% • ${pct}% (${score}) • ${dateLabel}
   </text>
 
   <rect x="52" y="148" width="856" height="120" rx="18" fill="rgba(0,0,0,0.25)" stroke="rgba(255,255,255,0.10)"/>
@@ -258,13 +281,54 @@
     const status = document.getElementById("status");
     const gate = document.getElementById("gate");
     const frame = document.getElementById("badgeFrame");
+    const packetStatus = document.getElementById("packetStatus");
+    const packetBox = document.getElementById("packetBox");
+
+    function buildPacket(){
+      const name = state.name || "Contributor";
+      const score = `${state.quiz.score}/${state.quiz.total}`;
+      const pct = state.quiz.total ? Math.round((state.quiz.score/state.quiz.total)*100) : 0;
+      const when = state.quiz.lastAttempt ? new Date(state.quiz.lastAttempt) : new Date();
+      const dateLabel = when.toLocaleString(undefined, {year:"numeric", month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit"});
+      const founder = state.founderAccepted ? "Yes" : "Not yet";
+
+      return `AeroVista — Crew Check follow-up request
+
+Name: ${name}
+Crew Check: PASSED (${pct}% • ${score})
+Founder Welcome: ${founder}
+Date: ${dateLabel}
+
+What I want to contribute (pick lanes + examples):
+- Lane A (UI/copy/assets/docs): ...
+- Lane B (logic/tooling/flags/analytics/perf): ...
+
+Availability:
+- Timezone: ...
+- Hours/week: ...
+
+Links:
+- GitHub: ...
+- Portfolio / samples: ...
+
+Notes:
+- (anything you want the founder to know) ...`;
+    }
 
     if(state.quiz && state.quiz.passed){
       gate.textContent = "Verified";
       gate.className = "badge good";
-      status.textContent = "Quiz passed. Badge unlocked.";
+      status.textContent = "Crew Check passed. Badge unlocked.";
       const svg = buildSvg();
       frame.innerHTML = svg;
+
+      packetStatus.textContent = "Ready";
+      packetStatus.className = "badge good";
+      const packet = buildPacket();
+      packetBox.textContent = packet;
+      document.getElementById("copyPacketBtn").addEventListener("click", ()=>{
+        copyText(packet);
+      });
 
       document.getElementById("downloadSvgBtn").addEventListener("click", ()=>{
         const safeName = (state.name || "Contributor").replace(/[^\w\-]+/g,"_");
@@ -277,15 +341,21 @@
     }else{
       gate.textContent = "Locked";
       gate.className = "badge bad";
-      status.textContent = "Badge locked. Pass the quiz (≥ 80%) first.";
+      status.textContent = "Badge locked. Pass Crew Check (≥ 80%) first.";
       frame.innerHTML = `
         <div style="color:rgba(255,255,255,.85); line-height:1.5;">
-          <b>Not yet.</b> Go pass the quiz and come back.<br/>
+          <b>Not yet.</b> Go pass Crew Check and come back.<br/>
           <span style="color:rgba(255,255,255,.60);">Tip: the quiz is short — focus on lanes, “done,” and honest helper behaviors.</span>
         </div>
       `;
       document.getElementById("downloadSvgBtn").disabled = true;
       document.getElementById("copySvgBtn").disabled = true;
+
+      packetStatus.textContent = "Locked";
+      packetStatus.className = "badge bad";
+      packetBox.textContent =
+        "Pass Crew Check (80%+) to unlock a ready-to-paste follow-up packet.\n\nTip: Start with Fit Check if you haven’t yet — it helps you self-filter before the quiz.";
+      document.getElementById("copyPacketBtn").disabled = true;
     }
   </script>
 </body>
